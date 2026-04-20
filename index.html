@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title> Page Replacement Simulator</title>
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Consolas:wght@400;700&family=Roboto+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link rel="stylesheet" href="index.css">
+</head>
+<body>
+  <div class="app">
+    <div class="title">
+      <h1>🔥 Efficient Page Replacement
+Algorithm Simulator
+</h1>
+      <p>FIFO • LRU • Optimal • LFU — animated, compared & visualised in one screen</p>
+    </div>
+
+    <!-- Controls -->
+    <div class="controls">
+      <div class="controls-group">
+        <label>Reference String</label>
+        <input id="refInput" type="text" value="7 0 1 2 0 3 0 4 2 3 0 3 2" />
+      </div>
+
+      <div class="controls-group">
+        <label>Frames</label>
+        <input id="framesInput" type="number" min="1" value="3" />
+      </div>
+
+      <div class="controls-group">
+        <label>Visualize Algorithm</label>
+        <select id="algoSelect">
+          <option value="FIFO">FIFO</option>
+          <option value="LRU">LRU</option>
+          <option value="Optimal">Optimal</option>
+          <option value="LFU">LFU</option>
+        </select>
+      </div>
+
+      <div class="controls-group">
+        <label>Animation Speed (ms / step)</label>
+        <div class="slider-wrap">
+          <input id="speedRange" type="range" min="50" max="1000" value="250" />
+          <div class="slider-value"><span id="speedValue">250</span> ms</div>
+        </div>
+      </div>
+
+      <div class="btn-group">
+        <button class="btn btn-run" id="runBtn">▶ Run Simulation</button>
+        <button class="btn btn-random" id="randomBtn">🎲 Random Input</button>
+        <button class="btn btn-anim" id="animBtn" disabled>🎬 Play Animation</button>
+      </div>
+    </div>
+
+    <!-- Main content -->
+    <div class="content">
+      <!-- Simulation card -->
+      <div class="card">
+        <div class="sim-header-row">
+          <h2>📌 Simulation</h2>
+          <div class="legend">
+            <span class="badge">LIVE</span>
+            <span>✅ Hit</span>
+            <span>❌ Fault</span>
+          </div>
+        </div>
+        <div class="card-sub sim-info" id="simInfo">
+          Ready. Run a simulation.
+        </div>
+        <div class="sim-table-wrap">
+          <table>
+            <thead id="simThead"></thead>
+            <tbody id="simTbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Stats & graphs -->
+      <div class="card">
+        <h2>📊 Statistics & Visuals</h2>
+        <div class="card-sub">Compare total page faults, hits and hit ratio for each algorithm.</div>
+
+        <div class="stats-table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Algorithm</th>
+                <th>Faults</th>
+                <th>Hits</th>
+                <th>Hit Ratio</th>
+              </tr>
+            </thead>
+            <tbody id="statsTbody"></tbody>
+          </table>
+        </div>
+
+        <div class="best-algo" id="bestAlgoText">Best Algorithm: —</div>
+
+        <div class="graphs">
+          <div class="graph-card">
+            <h3>Faults (lower is better)</h3>
+            <canvas id="faultBar"></canvas>
+          </div>
+          <div class="graph-card">
+            <h3>Hits comparison</h3>
+            <canvas id="hitLine"></canvas>
+          </div>
+          <div class="graph-card">
+            <h3>Fault share</h3>
+            <canvas id="faultPie"></canvas>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer">
+      OS Page Replacement Visualizer • BY LAKSHIKA AND VINAY
+    </div>
+  </div>
+
+ <script src="index.js"></script>
+</body>
+</html>
